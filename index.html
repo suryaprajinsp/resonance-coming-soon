@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resonance Threads</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: #000;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Background glow animation */
+body::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,200,255,0.3), transparent 70%);
+    animation: move1 8s infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,0,150,0.3), transparent 70%);
+    animation: move2 10s infinite alternate;
+}
+
+@keyframes move1 {
+    from { transform: translate(-200px, -200px); }
+    to { transform: translate(200px, 200px); }
+}
+
+@keyframes move2 {
+    from { transform: translate(200px, -200px); }
+    to { transform: translate(-200px, 200px); }
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+/* Logo */
+.logo {
+    width: 140px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 20px rgba(0,200,255,0.6));
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Brand Name */
+h1 {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #00cfff, #8a2be2, #ff007f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Tagline */
+p {
+    margin-top: 10px;
+    color: #aaa;
+    font-size: 1rem;
+}
+
+/* Coming Soon */
+.coming {
+    margin-top: 25px;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* Button */
+.btn {
+    margin-top: 30px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(90deg, #00cfff, #8a2be2, #ff007f);
+    color: white;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255,0,150,0.6);
+}
+
+/* Footer */
+.footer {
+    position: absolute;
+    bottom: 15px;
+    font-size: 0.8rem;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Replace with your logo -->
+    <img src="logo.png" class="logo" alt="Resonance Logo">
+
+    <h1>RESONANCE THREADS</h1>
+
+    <p>Your Hyperlocal Personalization Ecosystem</p>
+
+    <div class="coming">COMING SOON</div>
+
+    <button class="btn">Stay Tuned</button>
+
+</div>
+
+<div class="footer">
+    © 2026 Resonance Threads
+</div>
+
+</body>
+</html>
