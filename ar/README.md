@@ -1,20 +1,25 @@
-# AR print experience
+# Delta Bots AR cards
 
-Scan the QR, allow the camera, point at the print: Delta Bot climbs out and floats in front of it.
-The folder is static and self-contained. Upload it to any **https** host (cameras are blocked on http).
+Scan the card's QR, allow the camera, point at the card: the bot climbs out and stands on it. "See it life size" puts a 1.8 m bot on the floor.
+The folder is static. Host it on **https**; browsers block the camera on http.
 
 | File | Purpose |
 |---|---|
-| `index.html`, `main.js` | Page, camera and tracking |
-| `scene.js` | The floating content; size, height and moves are constants at the top |
-| `print.html` | Test sheet and QR downloads. The QR defaults to wherever the folder is hosted |
-| `print.jpg` | The artwork to print |
-| `target.mind` | Tracking data compiled from `print.jpg` |
-| `delta-bot.glb` | Phone-sized bot: 60k triangles, 15 clips |
+| `cards.js` | One entry per card: model, colour, core and muzzle positions, moves |
+| `viewer.js`, `viewer.css` | Full-screen viewer that any page can host: card camera, life size, 3D |
+| `scene.js` | The bot, core glow, sparks, lightning, strikes and power-up, in metres |
+| `sound.js`, `sounds/` | Effects and core hum |
+| `index.html` | Bare test page. The Resonance site uses its own page around the same viewer |
+| `print.html` | Test card and QR downloads |
+| `cards.mind` | Tracking data for the card artwork |
+| `delta-bot.glb`, `delta-bot.usdz` | The bot for the web viewer, and for the iPhone life-size viewer |
 
-## Using different artwork
-1. Replace `print.jpg`.
-2. Compile it at https://hiukim.github.io/mind-ar-js-doc/tools/compile and save the result as `target.mind`.
-3. Adjust `PORTAL` in `scene.js` to where the fingerprint sits, if there is one.
+| Phone | On the card | Life size |
+|---|---|---|
+| Android, Chrome with ARCore | Everything | Everything |
+| iPhone, Safari | Everything | Apple's viewer: animated bot, without sparks, sound or taps |
 
-Use detailed, high-contrast, irregular artwork. The fingerprint logo by itself did not track reliably at an angle.
+## Adding a card
+1. Export the bot with the same skeleton and clips as `delta-bot.glb`, plus a `.usdz`.
+2. Compile all card fronts together, in order, at https://hiukim.github.io/mind-ar-js-doc/tools/compile and save as `cards.mind`.
+3. Add an entry to `cards.js`; `index` is its position in that order.
