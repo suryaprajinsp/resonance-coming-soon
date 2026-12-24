@@ -1,4 +1,4 @@
-ar-libs.js bundles three@0.160.0 and mind-ar@1.2.5 (which includes TensorFlow.js, Apache-2.0).
+ar-libs.js bundles three@0.160.0 (with its GLTFLoader, meshopt decoder and RoomEnvironment add-ons) and mind-ar@1.2.5 (which includes TensorFlow.js, Apache-2.0).
 qrcode.js bundles qrcode@1.5.4.
 
 --- three
