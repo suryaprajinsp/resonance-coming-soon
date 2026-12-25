@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR test card and QR</title>
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+'.html')</script>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,'Segoe UI',sans-serif;color:#111;background:#fff;padding:24px}
+.tools{max-width:620px;margin:0 auto 24px;display:grid;gap:10px}label{font-weight:600}
+input,button,.tools a{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #777}button,.tools a{background:#111;color:#fff;text-decoration:none;text-align:center;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap}#warn{color:#a30000}
+/* Twice playing-card size. The QR box matches the blank area the tracking file was compiled with. */
+.sheet{position:relative;width:126mm;max-width:100%;margin:0 auto}.sheet img{display:block;width:100%}.sheet #qr{position:absolute;right:6.03%;bottom:4.32%;width:29.52%}
+@media print{.tools{display:none}body{padding:0}@page{margin:15mm}}
+</style>
+</head>
+<body>
+<div class="tools">
+  <label for="url">Link inside the QR</label>
+  <input id="url" type="url" spellcheck="false">
+  <p id="warn" role="status"></p>
+  <div class="row"><button id="print">Print test card</button><a id="png" download="resonance-ar-qr.png">Download QR (PNG)</a><a id="svg" download="resonance-ar-qr.svg">Download QR (SVG)</a></div>
+</div>
+<div class="sheet"><img src="card-delta.jpg" alt="Delta Bot card"><img id="qr" alt="QR code that opens the AR page"></div>
+<script type="module">
+import QR from './vendor/qrcode.js';
+const $=id=>document.getElementById(id),opt={errorCorrectionLevel:'Q',margin:4};
+let svgUrl,run=0;
+async function draw(){
+  const id=++run;let u=null;try{u=new URL($('url').value)}catch{}
+  const ok=u&&/^https?:$/.test(u.protocol);
+  for(const e of ['png','svg','qr'])$(e).style.visibility=ok?'':'hidden';$('print').disabled=!ok;
+  $('warn').textContent=!ok?'Enter a full link, starting with https://':u.protocol!=='https:'||u.hostname==='localhost'?'Phones will only open the camera on a public https link. Don’t print this one.':'Scan this with your phone before you print it on a product.';
+  if(!ok)return;
+  const [png,svg]=await Promise.all([QR.toDataURL(u.href,{...opt,width:1600}),QR.toString(u.href,{...opt,type:'svg'})]);
+  if(id!==run)return;
+  $('qr').src=$('png').href=png;URL.revokeObjectURL(svgUrl);$('svg').href=svgUrl=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+}
+$('url').value=new URL('./index.html?card=delta',location.href).href;$('url').oninput=draw;$('print').onclick=()=>print();draw();
+</script>
+</body>
+</html>

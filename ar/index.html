@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delta Bots AR, Resonance Threads</title>
+<!-- Keep relative paths working when the host serves /ar without a trailing slash. -->
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100svh;background:#0c0c14;color:#f2f2f6;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#art{width:min(56vw,38vh);border-radius:12px;aspect-ratio:63/88}
+h1{font-size:1.7rem;line-height:1.2;text-wrap:balance}p{color:#c8c8d4;max-width:32ch;line-height:1.5}
+.act{font:600 1rem/1.2 inherit;font-family:inherit;border-radius:12px;padding:14px 26px;min-height:48px;cursor:pointer;text-decoration:none;border:1px solid #4fdcff;background:none;color:#4fdcff}
+.act.main{background:linear-gradient(135deg,#ff4ecd,#4fdcff);color:#08080e;border:0}.act.quiet{border:0}
+.act:disabled{opacity:.6}.act[hidden]{display:none}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<img id="art" alt="">
+<h1>Bring your card to life</h1>
+<p data-ar-msg role="status">Lay the card on a table or the floor, then point your phone at it.</p>
+<button class="act main" data-ar="camera" disabled>Open camera</button>
+<button class="act" data-ar="floor" hidden>See it life size</button>
+<!-- iOS opens its AR viewer directly only when the link's first child is an image. -->
+<a class="act quiet" data-ar="quicklook" rel="ar" hidden><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1" height="1">Walk around it in Apple’s viewer</a>
+<button class="act quiet" data-ar="view" disabled>View in 3D without a camera</button>
+<script type="module">
+import { pickCard } from './cards.js';
+import { wireViewer } from './viewer.js';
+const card = pickCard(), art = document.getElementById('art');
+art.src = card.art; art.alt = `${card.name} card`; wireViewer(card);
+</script>
+</body>
+</html>
