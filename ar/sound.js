@@ -1,5 +1,5 @@
 // Sound effects plus a quiet core hum. unlock() must run inside a tap: phones block audio until then.
-const NAMES = ['arrive', 'powerup', 'strike'];
+const NAMES = ['portal', 'powerup', 'cannon', 'strike'];
 let ctx, out, hum, muted = false; const buffers = {};
 export const sound = {
   unlock() {

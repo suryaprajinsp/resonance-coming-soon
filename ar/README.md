@@ -1,6 +1,6 @@
 # Delta Bots AR cards
 
-Scan the card's QR, allow the camera, point at the card: the bot climbs out and stands on it. "See it life size" puts a 1.8 m bot on the floor.
+Scan the card's QR, allow the camera, point at the card: a delta portal opens in the ground and the bot rises through it. Drag turns it, pinch zooms, tap attacks. "See it life size" puts a 1.8 m bot on the floor.
 The folder is static. Host it on **https**; browsers block the camera on http.
 
 | File | Purpose |
@@ -17,7 +17,7 @@ The folder is static. Host it on **https**; browsers block the camera on http.
 | Phone | On the card | Life size |
 |---|---|---|
 | Android, Chrome with ARCore | Everything | Everything |
-| iPhone, Safari | Everything | Apple's viewer: animated bot, without sparks, sound or taps |
+| iPhone, Safari | Everything | Everything, but stand still: motion sensors steer it, there is no floor tracking. Apple's viewer is offered too (you can walk around it; no portal, sparks, sound or taps) |
 
 ## Adding a card
 1. Export the bot with the same skeleton and clips as `delta-bot.glb`, plus a `.usdz`.
